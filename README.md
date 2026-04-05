@@ -36,44 +36,6 @@ Exit codes:
 
 Logs go to **`transfer.log`** in the current working directory and to **stderr**, with timestamps and **thread names** on every record.
 
-## Design decisions
-
-### Why threads, not processes?
-
-The workload is **I/O bound** (disk read/write, large sequential buffers). Threads share address space and avoid pickling large work queues or duplicating memory for file lists. The **GIL** is released during file I/O, so multiple workers can make progress in parallel on most platforms. `multiprocessing` would add IPC overhead and complicate SQLite access without improving sequential-disk throughput in the common case.
-
-### Why largest files first?
-
-Sorting by **descending size** (see `Journal.list_work_queue`) improves **tail behavior** on long jobs: the slowest individual files start earlier, so you are less likely to finish “almost everything” while one multi-hour file is still running. It also tends to keep the device busier early in the run when caches are cold.
-
-### Why `os.sendfile` on Linux?
-
-**Per-file SHA-256 still needs a userspace view of each byte** so the digest matches what you logically “read” from the file. The implementation therefore **maps the source** and feeds **SHA-256** from **mmap slices** (a single structured pass over the file’s bytes in userspace). For the **payload write**, each same byte range is then pushed to the destination with **`os.sendfile(out_fd, in_fd, offset, len)`** where the platform supports it, giving a **kernel-assisted, often zero-copy** pipe from source inode to destination FD while preserving the hash semantics. If `sendfile` fails for a given chunk (filesystem quirks), the code **falls back to `os.write`** for that slice.
-
-**Additionally**, an auxiliary, **unhashed** snapshot of the SQLite journal is copied to `dest/.transfer_journal.snapshot.sqlite` on normal shutdown via `checksum.sendfile_copy_linux` (Linux only), so journal metadata also benefits from `sendfile` where available.
-
-### Why atomic writes (`tmp` + `os.replace`)?
-
-Writes go to a unique `.<name>.tmp.<pid>.<uuid>` next to the final name, are **fsync’d** before `os.replace`, then renamed into place. Readers on the destination either see the old file or the complete new file, never a torn or half-written object (modulo OS/storage guarantees).
-
-### Why SQLite journal?
-
-A **durable work log** enables:
-
-- **Resume**: `done` rows are skipped; pending work is re-queued.
-- **Crash recovery**: `in_progress` and `failed` rows are picked up again on the next run.
-- **Audit**: checksums and errors are retained per relative path.
-
-The journal file defaults to `transfer_journal.sqlite` in the process working directory; override with `--journal`.
-
-## How resume works
-
-1. On a normal run (not `--dry-run` / `--verify-only`), the engine walks `--source` and **upserts** journal rows for each regular file (`pending` or refreshed metadata) unless the row is already `done`.
-2. The work queue is `pending`, `failed`, or `in_progress`, ordered by **`file_size DESC`**.
-3. Each successful transfer stores **`done`** and the **SHA-256 hex** of the bytes read from the source during the move.
-4. Restarting the same command after an interruption reuses the journal; completed files are not transferred again.
-
-If a file was **fully moved** but **source deletion failed**, the row may already be `done` while the source copy still exists; the upsert logic does **not** downgrade `done` rows on rescan.
 
 ## Tuning guide: workers vs HDD speed
 
