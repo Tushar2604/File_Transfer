@@ -1,0 +1,23 @@
+2026-04-05 01:03:36 ERROR [MainThread] source is not a directory: \source_ssd
+2026-04-05 01:04:07 ERROR [MainThread] source is not a directory: \source_ssd
+2026-04-05 01:04:38 ERROR [MainThread] source is not a directory: \source_ssd
+2026-04-05 01:04:56 ERROR [MainThread] source is not a directory: \source_ssd
+2026-04-05 01:14:40 INFO [MainThread] finished failures=0 exit=0
+2026-04-05 01:18:07 INFO [xfer_0] start file relpath=Paatal.Lok.S02E02.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=645722716
+2026-04-05 01:18:10 INFO [xfer_0] success relpath=Paatal.Lok.S02E02.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=22f5421567a4d7dd550b6d8009c34ff9d4cc46b60fab073d665f90dc6564a972
+2026-04-05 01:18:10 INFO [MainThread] finished failures=0 exit=0
+2026-04-05 01:36:09 INFO [xfer_0] start file relpath=Paatal.Lok.S02E03.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=722092751
+2026-04-05 01:36:09 INFO [xfer_1] start file relpath=Paatal.Lok.S02E08.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=707822386
+2026-04-05 01:36:09 INFO [xfer_2] start file relpath=Paatal.Lok.S02E06.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=697603189
+2026-04-05 01:36:09 INFO [xfer_3] start file relpath=Paatal.Lok.S02E07.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=691608444
+2026-04-05 01:36:14 INFO [xfer_3] success relpath=Paatal.Lok.S02E07.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=8a164a47b7a0f01b52dc4671bb445c33344c7089b314eee1205f3e02e0006205
+2026-04-05 01:36:14 INFO [xfer_1] success relpath=Paatal.Lok.S02E08.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=f8e38e3c44b06282b546a9be960bad66cd7c412875f43ffa7fa1d826253765ee
+2026-04-05 01:36:14 INFO [xfer_3] start file relpath=Paatal.Lok.S02E05.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=680559881
+2026-04-05 01:36:14 INFO [xfer_1] start file relpath=Paatal.Lok.S02E01.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=677045088
+2026-04-05 01:36:14 INFO [xfer_2] success relpath=Paatal.Lok.S02E06.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=b1fb3f19900e6784f0b34b1c998703cb16b5d71c5fb6f6115a91a86527e111f9
+2026-04-05 01:36:14 INFO [xfer_2] start file relpath=Paatal.Lok.S02E04.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv size=670618204
+2026-04-05 01:36:14 INFO [xfer_0] success relpath=Paatal.Lok.S02E03.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=e8a20025677a367de64dcca3f91beb328054d508461798c7f99a38f1166569e2
+2026-04-05 01:36:17 INFO [xfer_1] success relpath=Paatal.Lok.S02E01.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=1e8348d94672f2a0b7e1c3ad622f4c8e6c654cbd7cc14ee7b6485cc7489f4dab
+2026-04-05 01:36:17 INFO [xfer_2] success relpath=Paatal.Lok.S02E04.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=05d2f04593f63a2879dd7639624c261e0f5ba44ee1749a8c78d77427e26dde1a
+2026-04-05 01:36:17 INFO [xfer_3] success relpath=Paatal.Lok.S02E05.1080p.HEVC.Hindi.WEB-DL.5.1.ESub.x265-HDHub4u.Tv.mkv checksum=1b4d34895221c5c37406d6f83caa5480a7fbea159599b915287eda2ad6fe0b58
+2026-04-05 01:36:17 INFO [MainThread] finished failures=0 exit=0
